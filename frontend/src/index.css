@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-surface text-ink font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+  ::selection {
+    @apply bg-brand-200/60;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-card rounded-2xl shadow-soft border border-black/[0.04] p-6 transition-shadow duration-300 ease-apple;
+  }
+  .card-hover {
+    @apply hover:shadow-elevated hover:-translate-y-0.5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 ease-apple disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.97];
+  }
+  .btn-primary {
+    @apply btn bg-ink text-white hover:bg-black shadow-sm hover:shadow-md;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-ink border border-black/[0.08] hover:bg-black/[0.03];
+  }
+  .btn-danger {
+    @apply btn bg-red-50 text-red-600 hover:bg-red-100;
+  }
+  .input {
+    @apply w-full rounded-xl border border-black/[0.08] bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-4 focus:ring-brand-500/10 focus:border-brand-400 transition-all duration-200;
+  }
+  .label {
+    @apply block text-[11px] font-semibold uppercase tracking-wide text-ink-faint mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide;
+  }
+  .page-title {
+    @apply text-[28px] leading-tight font-semibold text-ink tracking-tight;
+  }
+  .page-subtitle {
+    @apply text-sm text-ink-muted mt-1;
+  }
+  .section-title {
+    @apply text-sm font-semibold text-ink;
+  }
+}
